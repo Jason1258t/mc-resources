@@ -6,7 +6,7 @@
 
 ## Поддерживаемые версии
 
-- Node.js `>=20` (поле `engines` в package.json). Разработано и проверено на Node 24.
+- Node.js `>=20` (поле `engines` в package.json).
 - Встроенные модули используются: `node:fs`, `node:path`, `node:zlib`.
 
 ## Канонические исходники
