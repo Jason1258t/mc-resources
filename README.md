@@ -4,16 +4,72 @@
 
 Имя npm-пакета: `@jason1258t/mc-resources`.
 
-## Подготовка первого выпуска
+## Установка
 
-Репозиторий содержит исходные метаданные пакета. Реализация переносится отдельным этапом; пакет пока не опубликован в npm. Флаг `private: true` предотвращает случайную публикацию незавершённого пакета.
+Требуется Node.js >= 20 (см. поле `engines` в package.json). Пакет распространяется как чистый ESM, без сторонних зависимостей.
 
-- [Подготовка реализации #863](https://tfc-plans-fd2c.web.app/dev?task=863).
-- [Первая публикация #864](https://tfc-plans-fd2c.web.app/dev?task=864).
-- [Интеграция потребителей #865](https://tfc-plans-fd2c.web.app/dev?task=865).
+После публикации в npm:
 
-Перед первым выпуском нужны автономная сборка, корректные `exports`/`files`, проверки поведения, проверка содержимого `npm pack` и снятие флага `private`. Интеграция потребителей выполняется после публикации проверенной версии.
+```bash
+npm i @jason1258t/mc-resources
+```
 
-## Лицензия
+## Пример использования
 
-Наш код распространяется по [MIT](LICENSE). При переносе стороннего кода сохраняются его исходные лицензии и уведомления; их совместимость проверяется до публикации. Ресурсы Minecraft и модов в пакет не включаются.
+```js
+import {
+  dirLayer,
+  zipLayer,
+  texturePath,
+  findResource,
+  loadModel,
+  resolveTexture,
+} from "@jason1258t/mc-resources";
+import fs from "node:fs";
+
+// Слои в порядке приоритета: первый слой, в котором найден файл, побеждает.
+// Источники и порядок задаёт потребитель; в пакете нет встроенных путей к
+// WORK / MODS / TFC_PACK_ROOT и к структуре TFC.
+const pack = dirLayer(
+  "моя ресурс-пак",
+  "/packs/my-pack/assets",
+  "resourcepack",
+);
+const mod = zipLayer("example-mod", "/mods/example-1.0.0.jar", "mod");
+const layers = [pack, mod];
+
+// Найти ресурс в слоях и прочитать его
+const stonePng = texturePath("minecraft:block/stone"); // assets/minecraft/textures/block/stone.png
+const res = findResource(layers, stonePng);
+if (res) {
+  console.log("ресурс найден в слое", res.layer.label, "(", res.from, ")");
+  // res.data — Buffer с содержимым файла
+}
+
+// Загрузить модель с цепочкой parent и разрешить текстуру стороны
+const model = loadModel(layers, "minecraft:block/stone");
+const side = resolveTexture(model.textures, "#side");
+console.log("текстура стороны камня:", side);
+```
+
+## Документация
+
+Полное описание API (слои, утилиты ресурсов, модели и текстуры, блокстейты, атласы, ZIP/jar IO) — в [README исходного репозитория](https://github.com/Jason1258t/mc-resources#api).
+
+## Сборка
+
+Исходники в `src/` собираются в `dist/` простым копированием `.mjs` файлов — чистый ESM, без транспиляции и без сторонних зависимостей:
+
+```bash
+npm run build
+```
+
+## Лицензия и происхождение кода
+
+Наш код — MIT (свой), см. [LICENSE](LICENSE). Инвентаризация происхождения кода и лицензий — в [NOTICE](NOTICE). Сторонних зависимостей нет. Игровые и модовые ресурсы в пакет не включаются.
+
+## Источник реализации
+
+Версия `0.1.0` опубликована в npm. `src/` содержит точные байты модулей опубликованного дистрибутива;
+сборка копирует их в `dist/`. Проверка поведения: `npm run check` на синтетических ресурсах.
+История происхождения — [SOURCE.md](SOURCE.md). Подключение потребителей отслеживается в #865.

@@ -1,0 +1,27 @@
+NOTICE — инвентаризация происхождения кода и лицензий
+Пакет: @jason1258t/mc-resources (версия 0.1.0)
+
+1. Собственный код — лицензия MIT (свой)
+   Все файлы каталога src/ (zip.mjs, layers.mjs, core.mjs, models.mjs, atlas.mjs, index.mjs)
+   и скрипт сборки scripts/build.mjs написаны для этого пакета.
+   Лицензия: MIT (см. LICENSE), copyright 2026 Jason1258t.
+
+2. Сторонние зависимости
+   В пакете нет производных зависимостей: поля dependencies и devDependencies в
+   package.json пустые. Сборка и работа используют только встроенные модули Node.js:
+   node:fs, node:path, node:zlib.
+
+3. Эталонные исходники (только для чтения, не в дистрибутиве)
+   Поведение функций перенесено и адаптировано из репозитория tfc-scripts (каталог mcp/),
+   который используется как эталон поведения и ссылка на реализацию:
+     - tfc-scripts/mcp/resources.mjs — resLoc, modelPath, texturePath, blockstatePath,
+       findResource, readJsonRes, loadModel, resolveTexture, resolveFaceTexture,
+       parseState, stateText, whenMatches, statePropsOf, pickVariant, atlasSprites,
+       dirLayer, zipLayer, jarLayer.
+     - tfc-scripts/mcp/jars.mjs — zipEntries, zipRead.
+   Эталонные исходники не копируются в этот пакет и не входят в дистрибутив.
+
+4. Игровые и модовые ресурсы
+   Ресурсы Minecraft и модов (архивы jar, текстуры, модели, блокстейты и прочее) в
+   пакет не включаются. Пакет только читает ресурсы, пути к которым явно указывает
+   потребитель.

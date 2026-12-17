@@ -1,6 +1,6 @@
 # mc-resources — agent notes
 
-This repository is the destination for the independent package `@jason1258t/mc-resources`. It starts with package metadata; do not treat it as a complete migrated implementation.
+This repository is the destination for the independent package `@jason1258t/mc-resources`. It contains the canonical source matching the published 0.1.0 implementation; provenance is in SOURCE.md.
 
 ## Workflow
 

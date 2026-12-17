@@ -1,9 +1,23 @@
 {
   "name": "@jason1258t/mc-resources",
   "version": "0.1.0",
-  "private": true,
   "description": "Чтение ресурсов Minecraft из jar и папок, слои ресурсов и разрешение моделей и текстур.",
   "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/make-fixtures.mjs && node tests/verify-original.mjs .",
+    "check": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/index.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    }
+  },
   "license": "MIT",
   "author": "Jason1258t",
   "repository": {
