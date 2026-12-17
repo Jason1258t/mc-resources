@@ -54,7 +54,7 @@ console.log("текстура стороны камня:", side);
 
 ## Документация
 
-Полное описание API (слои, утилиты ресурсов, модели и текстуры, блокстейты, атласы, ZIP/jar IO) — в [README исходного репозитория](https://github.com/Jason1258t/mc-resources#api).
+Полное описание API (слои, утилиты ресурсов, модели и текстуры, блокстейты, атласы, ZIP/jar IO) — в [описании API](https://github.com/Jason1258t/mc-resources/blob/main/docs/API.md).
 
 ## Сборка
 
