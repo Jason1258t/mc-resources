@@ -1,6 +1,6 @@
 {
   "name": "@jason1258t/mc-resources",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Чтение ресурсов Minecraft из jar и папок, слои ресурсов и разрешение моделей и текстур.",
   "type": "module",
   "scripts": {
