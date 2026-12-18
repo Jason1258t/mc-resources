@@ -586,6 +586,51 @@ check("pickVariant multipart: !north подходит для south", () => {
 
 const jarPath = path.join(FIX, "jar", "test.jar");
 
+check("ограниченный ZIP32: прежний каталог и байты обычных записей", () => {
+  const limits = { maxBytes: 1024 * 1024 };
+  const old = zipEntries(jarPath);
+  const bounded = zipEntries(jarPath, limits);
+  assert(old.length === bounded.length, "длина обычного каталога сохранилась");
+  for (const [i, entry] of bounded.entries()) {
+    const { flags, directoryOffset, ...publicEntry } = entry;
+    assert(
+      JSON.stringify(old[i]) === JSON.stringify(publicEntry),
+      "путь, метод и размеры не изменились",
+    );
+    assert(
+      zipRead(jarPath, entry, limits).equals(zipRead(jarPath, old[i])),
+      "содержимое не изменилось",
+    );
+  }
+  return true;
+});
+
+check(
+  "ограниченный ZIP32: исправный архив и запись не превышают предел",
+  () => {
+    const limits = { maxBytes: 1 };
+    let catalogueRejected = false;
+    try {
+      zipEntries(jarPath, limits);
+    } catch {
+      catalogueRejected = true;
+    }
+    assert(catalogueRejected, "каталог не читается за пределом");
+    const entry = zipEntries(jarPath, { maxBytes: 1024 * 1024 }).find(
+      ({ size }) => size > 1,
+    );
+    assert(entry, "в fixtures есть полезная запись");
+    let memberRejected = false;
+    try {
+      zipRead(jarPath, entry, limits);
+    } catch {
+      memberRejected = true;
+    }
+    assert(memberRejected, "запись не читается за пределом");
+    return true;
+  },
+);
+
 check("zipEntries: возвращает записи архива без каталогов", () => {
   const entries = zipEntries(jarPath);
   assert(
